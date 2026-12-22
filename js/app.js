@@ -409,9 +409,11 @@
   window.addEventListener("load", onResize);
 
   // ======================================================
-  // 6. 卡片进入视口：只播放一次，60ms 错落
+  // 6. 卡片进入视口（回退版）：只播放一次，60ms 错落
   // ======================================================
-  if (!mqReduce.matches && "IntersectionObserver" in window) {
+  // 支持 CSS 滚动驱动动画时由 style.css 的 animation-timeline: view() 接管，JS 不再介入
+  var cssScrollAnim = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
+  if (!cssScrollAnim && !mqReduce.matches && "IntersectionObserver" in window) {
     var revealEls = [].slice.call(doc.querySelectorAll(".x-card, .x-widget, .x-archive"));
     revealEls.forEach(function (el) { el.classList.add("x-reveal"); });
     var revealIO = new IntersectionObserver(function (entries) {
