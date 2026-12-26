@@ -27,7 +27,7 @@ window.SITE = {
     // { name: "邮箱", url: "mailto:you@example.com", icon: "email" }
   ],
   about: "你好，我是 Luis，一名喜欢写代码也喜欢四处走走的普通人。这里记录我的旅行见闻、读过的书和做过的小项目，欢迎常来坐坐。",
-  footer: "© 2026 陛下的小站 · 由 Hark 构建"
+  footer: "© " + new Date().getFullYear() + " 陛下的小站 · 由 Hark 构建"
 };
 
 /* ---------------- 封面渐变预设：front matter 中写 cover: aurora 即可使用 ---------------- */
