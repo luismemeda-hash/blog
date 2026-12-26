@@ -201,7 +201,7 @@ window.SITE = {
     { name: "邮箱", url: "mailto:you@example.com", icon: "email" }
   ],
   about: "侧栏“关于我”的文字",
-  footer: "© 2026 陛下的小站"
+  footer: "© " + new Date().getFullYear() + " 陛下的小站"
 };
 ```
 
